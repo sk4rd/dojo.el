@@ -1,0 +1,11 @@
+*.elc
+*.eln
+*~
+.\#*
+\#*\#
+__pycache__/
+*.pyc
+
+.env
+.env.*
+/auth/

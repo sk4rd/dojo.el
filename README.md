@@ -36,8 +36,13 @@ it by hand in Emacs, then return to the exact line you left.
 you can read the solution, then write it from memory.
 
 **Don't understand a word or an error?** With
-[gloss.el](https://github.com/sk4rd/gloss.el), mark it and ask. It explains the
-code but won't solve the kata.
+[gloss.el](https://github.com/sk4rd/gloss.el), mark it and run `M-x gloss-ask`.
+Dojo asks Gloss to give hints while the kata is unsolved.
+
+**Want to practice a change you're reviewing?** With Dojo loaded, press
+<kbd>C-c h K</kbd> on a pending [Golem](https://git.sk4rd.com/miko/golem.el)
+hunk to start a kata from that code. Dojo sets `golem-inhibit` in the
+exercise buffers until you clear the kata.
 
 **Too hard?** <kbd>C-c k e</kbd> gives you a smaller kata and keeps the first one
 for later.
@@ -204,7 +209,8 @@ For the full suite, also install Python 3, `rustc` and `sqlite3`, and add Clanke
 small program plays the AI, so you need no account.
 
 ```sh
-emacs -Q --batch -L . -L ../clankers.el -l test/dojo-ai-test.el \
+emacs -Q --batch -L . -L ../clankers.el \
+  -l test/dojo-test.el -l test/dojo-ai-test.el \
   -f ert-run-tests-batch-and-exit
 ```
 
